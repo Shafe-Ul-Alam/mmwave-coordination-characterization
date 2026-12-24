@@ -31,6 +31,7 @@ whose producing cell has not been run.
 | DeepSense, in-domain | `deepsense_multiscenario_E1.json` | Table XII — **uncorrected split** |
 | Coupling across geometries | `epsilon_across_geometries.csv`, `.json` | Table XIII |
 | Second deployment | `Cell220H0*`, `H1_split_manifest.json`, `H2_label_manifest.json`, `H3b_diagnostics.json`, `H4_test_*` | Table XIV, Sec. VIII-F |
+| Second deployment, per-run | `*_seed*_done.json` (optional) | Supplement Sec. S-III-D, best_val_eta across the two epoch budgets |
 | Greedy surrogate baseline | `R1_greedy_Fm_baseline.json` | Tables V and XIV, Sec. IV-E |
 | Interference distributions | `R2_epsilon_distributions.json` | Sec. VIII-G |
 | Exact PF update | `R3_exact_pf_update.json` | Sec. V |

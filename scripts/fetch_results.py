@@ -96,7 +96,10 @@ WANTED = {
         "Sec. VIII-F, normalisation from the rebuilt train split only",
     "o1_60_clean_uid_v1/labels/H2_label_manifest.json":
         "Sec. VIII-F, regenerated expert labels",
-    "o1_60_clean_uid_v1/runs_long/H3b_diagnostics.json":
+    # CELL_H3b_diagnose.py writes into runs/ (the 40-epoch budget), which is
+    # the run whose unfinished CNN motivated the longer budget; H3c writes
+    # per-run files into runs_long/ but no diagnostics file of its own.
+    "o1_60_clean_uid_v1/runs/H3b_diagnostics.json":
         "Sec. VIII-F, the MLP collapse and CNN convergence diagnostics",
     "o1_60_clean_uid_v1/results/H4_test_results.json":
         "Table XIV, held-out test and paired statistics",
@@ -119,6 +122,64 @@ WANTED = {
         "Sec. VIII-E, set-invariant centralized baseline, validation",
     "review_response/R6_set_transformer_test.json":
         "Sec. VIII-E, set-invariant baseline, test and distinct-subset counts",
+}
+
+
+# Per-run training records for the second deployment.  Supplementary
+# Section S-III-D compares best_val_eta across the two epoch budgets, so
+# these are the artifacts behind that comparison.  They are OPTIONAL: which
+# of them exist depends on how far each model ran under each budget, and a
+# model that early-stopped or hit the cap does not necessarily leave a
+# record for every seed.  Missing ones are reported, not treated as errors.
+OPTIONAL = {
+    "o1_60_clean_uid_v1/runs/Proposed_seed11_done.json":
+        "Sec. VIII-F, Proposed seed 11 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/Proposed_seed22_done.json":
+        "Sec. VIII-F, Proposed seed 22 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/Proposed_seed33_done.json":
+        "Sec. VIII-F, Proposed seed 33 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/NoMsg_seed11_done.json":
+        "Sec. VIII-F, NoMsg seed 11 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/NoMsg_seed22_done.json":
+        "Sec. VIII-F, NoMsg seed 22 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/NoMsg_seed33_done.json":
+        "Sec. VIII-F, NoMsg seed 33 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/MLP_seed11_done.json":
+        "Sec. VIII-F, MLP seed 11 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/MLP_seed22_done.json":
+        "Sec. VIII-F, MLP seed 22 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/MLP_seed33_done.json":
+        "Sec. VIII-F, MLP seed 33 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/CNN_seed11_done.json":
+        "Sec. VIII-F, CNN seed 11 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/CNN_seed22_done.json":
+        "Sec. VIII-F, CNN seed 22 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs/CNN_seed33_done.json":
+        "Sec. VIII-F, CNN seed 33 best_val_eta under the 40-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/Proposed_seed11_done.json":
+        "Sec. VIII-F, Proposed seed 11 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/Proposed_seed22_done.json":
+        "Sec. VIII-F, Proposed seed 22 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/Proposed_seed33_done.json":
+        "Sec. VIII-F, Proposed seed 33 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/NoMsg_seed11_done.json":
+        "Sec. VIII-F, NoMsg seed 11 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/NoMsg_seed22_done.json":
+        "Sec. VIII-F, NoMsg seed 22 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/NoMsg_seed33_done.json":
+        "Sec. VIII-F, NoMsg seed 33 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/MLP_seed11_done.json":
+        "Sec. VIII-F, MLP seed 11 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/MLP_seed22_done.json":
+        "Sec. VIII-F, MLP seed 22 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/MLP_seed33_done.json":
+        "Sec. VIII-F, MLP seed 33 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/CNN_seed11_done.json":
+        "Sec. VIII-F, CNN seed 11 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/CNN_seed22_done.json":
+        "Sec. VIII-F, CNN seed 22 best_val_eta under the 150-epoch budget",
+    "o1_60_clean_uid_v1/runs_long/CNN_seed33_done.json":
+        "Sec. VIII-F, CNN seed 33 best_val_eta under the 150-epoch budget",
 }
 
 # never ship these: they came from the pre-fix split
@@ -147,9 +208,24 @@ def main():
         else:
             missing.append((rel, what))
 
+    opt_copied, opt_missing = [], []
+    for rel, what in OPTIONAL.items():
+        src = root / rel
+        if src.exists():
+            shutil.copy2(src, dest / src.name)
+            opt_copied.append(src.name)
+        else:
+            opt_missing.append(rel)
+
     print(f"copied {len(copied)} artifact(s) into {dest}")
     for n, w in copied:
         print(f"  + {n:62} {w}")
+    if opt_copied:
+        print(f"\nplus {len(opt_copied)} optional per-run record(s)")
+    if opt_missing:
+        print(f"{len(opt_missing)} optional record(s) not present "
+              f"(expected for runs that did not complete; not an error)")
+
     if missing:
         print(f"\n{len(missing)} MISSING — the cell that produces each has not been run:")
         for n, w in missing:
