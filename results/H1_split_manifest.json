@@ -1,0 +1,29 @@
+{
+  "scenario": "o1_60",
+  "source": "/content/drive/MyDrive/Thesis/o1_60",
+  "output": "/content/drive/MyDrive/Thesis/o1_60_clean_uid_v1",
+  "unique_receivers": 257460,
+  "split_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "split_seed": 20261127,
+  "group_seed": 20261128,
+  "canonical_copy_rule": "first occurrence in sorted file order",
+  "groups": {
+    "train": 995,
+    "val": 213,
+    "test": 213
+  },
+  "receivers": {
+    "train": 180222,
+    "val": 38619,
+    "test": 38619
+  },
+  "coordinate_bank_coverage": 0.52815,
+  "protocol_b_possible": false,
+  "audit_passed": true,
+  "audit_failures": [],
+  "note": "copies of a receiver differ by up to 2.7e-04 relative; the teacher's beam subset is unchanged by the choice (measured in H0c)"
+}

@@ -1,0 +1,7 @@
+{
+  "mu": -15.488836904972208,
+  "sd": 1.3875121546125837,
+  "domain": "log10 raw beam gain",
+  "number_of_values": 34578240,
+  "source": "clean train only"
+}

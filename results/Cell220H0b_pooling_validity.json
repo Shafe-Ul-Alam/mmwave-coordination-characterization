@@ -1,0 +1,36 @@
+{
+  "o1_60": {
+    "groups": 250,
+    "distinct_receivers": 43246,
+    "duplicated": 1935,
+    "pairs_compared": 419,
+    "pairs_with_diff": 67,
+    "entries": 80448,
+    "entries_differing": 4215,
+    "ulp_max": 4241,
+    "ulp_p99": 269.0,
+    "rel_max": 0.0002700243203435093,
+    "best_beam_mismatches": 0,
+    "subset_mismatches": 0,
+    "pf_delta_max": 1.1499605534481816e-07,
+    "bit_level_only": false,
+    "pooling_safe": false
+  },
+  "o1_140": {
+    "groups": 250,
+    "distinct_receivers": 42820,
+    "duplicated": 2337,
+    "pairs_compared": 418,
+    "pairs_with_diff": 55,
+    "entries": 80256,
+    "entries_differing": 3437,
+    "ulp_max": 282,
+    "ulp_p99": 133.31999999999994,
+    "rel_max": 2.2035195797798224e-05,
+    "best_beam_mismatches": 0,
+    "subset_mismatches": 0,
+    "pf_delta_max": 1.0975691111525521e-07,
+    "bit_level_only": false,
+    "pooling_safe": false
+  }
+}

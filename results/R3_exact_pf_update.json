@@ -1,0 +1,69 @@
+{
+  "scenario": "o1_60",
+  "groups": 213,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "rules": [
+    "heuristic (as published)",
+    "exact positive-dJ ascent"
+  ],
+  "eta": {
+    "heuristic": {
+      "Naive": 0.8935170417112093,
+      "Teacher": 1.0,
+      "Proposed": 0.9520281944972783,
+      "NoMsg": 0.9548688941123371,
+      "MLP": 0.845422929803345,
+      "CNN": 0.9591717945174939
+    },
+    "exact": {
+      "Naive": 0.8935155878834667,
+      "Teacher": 1.0,
+      "Proposed": 0.9520242296792566,
+      "NoMsg": 0.9548658191136864,
+      "MLP": 0.8454196594272986,
+      "CNN": 0.9591682150431884
+    }
+  },
+  "ordering_heuristic": [
+    "Teacher",
+    "CNN",
+    "NoMsg",
+    "Proposed",
+    "Naive",
+    "MLP"
+  ],
+  "ordering_exact": [
+    "Teacher",
+    "CNN",
+    "NoMsg",
+    "Proposed",
+    "Naive",
+    "MLP"
+  ],
+  "ordering_unchanged": true,
+  "J_gain_mean": 0.00043596335704749545,
+  "J_improved_fraction": 0.046948356807511735,
+  "median_moves": 0.0,
+  "messaging_gap": {
+    "heuristic": {
+      "mean_diff": 0.0028406996150588644,
+      "ci": [
+        0.0008167139889909576,
+        0.004880507052601049
+      ],
+      "p": 0.0072
+    },
+    "exact": {
+      "mean_diff": 0.0028415894344296167,
+      "ci": [
+        0.0008403903291005268,
+        0.004841329551717095
+      ],
+      "p": 0.0066
+    }
+  }
+}

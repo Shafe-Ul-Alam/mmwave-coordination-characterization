@@ -1,0 +1,24 @@
+{
+  "o1_60": {
+    "pairs": 419,
+    "frac_entries_identical": 0.947605906921241,
+    "identity_ok": true,
+    "differences_in_weak_gains": false,
+    "frac_differing_in_top_decile": 0.0472123368920522,
+    "teacher_groups": 25,
+    "teacher_subset_diff": 0,
+    "teacher_score_delta_max": 1.9120000179471963e-14,
+    "pooling_safe": true
+  },
+  "o1_140": {
+    "pairs": 418,
+    "frac_entries_identical": 0.9571745414673046,
+    "identity_ok": true,
+    "differences_in_weak_gains": true,
+    "frac_differing_in_top_decile": 0.033168460867035204,
+    "teacher_groups": 25,
+    "teacher_subset_diff": 0,
+    "teacher_score_delta_max": 0.0,
+    "pooling_safe": true
+  }
+}

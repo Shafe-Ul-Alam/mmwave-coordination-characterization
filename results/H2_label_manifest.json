@@ -1,0 +1,45 @@
+{
+  "scenario": "o1_60",
+  "normalisation": {
+    "mu": -15.488836904972208,
+    "sd": 1.3875121546125837,
+    "source": "train only"
+  },
+  "scoring_pf_iterations": 2,
+  "eval_pf_iterations": 12,
+  "teacher": "naive_top_np + swap_refine_fast (released module)",
+  "splits": {
+    "train": {
+      "groups": 995,
+      "naive_gm_mean": 3.5818205921897625e-05,
+      "teacher_gm_mean": 4.009158941566402e-05,
+      "teacher_gm_scoring_mean": 4.0091214340351836e-05,
+      "ratio_mean": 1.1202941200283425,
+      "ratio_min": 1.0347663386960204,
+      "refinement_worse_than_naive": 0,
+      "budget_violations": 0
+    },
+    "val": {
+      "groups": 213,
+      "naive_gm_mean": 3.5402788124689484e-05,
+      "teacher_gm_mean": 3.967558041347337e-05,
+      "teacher_gm_scoring_mean": 3.9675259280100064e-05,
+      "ratio_mean": 1.1216733966528627,
+      "ratio_min": 1.0401471665081665,
+      "refinement_worse_than_naive": 0,
+      "budget_violations": 0
+    },
+    "test": {
+      "groups": 213,
+      "naive_gm_mean": 3.570372087684386e-05,
+      "teacher_gm_mean": 3.9972759559319585e-05,
+      "teacher_gm_scoring_mean": 3.997234537686294e-05,
+      "ratio_mean": 1.1203361769585731,
+      "ratio_min": 1.0398589861654572,
+      "refinement_worse_than_naive": 0,
+      "budget_violations": 0
+    }
+  },
+  "audit_passed": true,
+  "failures": []
+}

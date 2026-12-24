@@ -1,0 +1,18 @@
+{
+  "scenario": "o1_60",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "params": 221205,
+  "message_bytes_per_bs": 512,
+  "hidden_state_bytes_per_bs": 463360,
+  "val_eta_mean": 0.960492380112144,
+  "val_eta_sd": 0.0011119801332643005,
+  "val_eta_per_seed": [
+    0.9609335258519337,
+    0.96157901516464,
+    0.9589645993198587
+  ]
+}

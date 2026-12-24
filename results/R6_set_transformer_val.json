@@ -1,0 +1,21 @@
+{
+  "scenario": "o1_60",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "params": 219705,
+  "dim": 76,
+  "blocks": 3,
+  "heads": 4,
+  "capacity_drift": 0.006421707179197287,
+  "permutation_invariant": true,
+  "val_eta_mean": 0.8471524950026295,
+  "val_eta_sd": 0.00011817200151613449,
+  "val_eta_per_seed": [
+    0.84708371291933,
+    0.8470549819060718,
+    0.8473187901824866
+  ]
+}
