@@ -8,7 +8,7 @@ It answers one question about any split, however it was produced:
     already seen during training?
 
 In the original, conventional random-grouping split used throughout this line
-of work, the answer was 45.30 %. Under both protocols released here it is 0.00 %.
+of work, the answer was 45.41 %. Under both protocols released here it is 0.00 %.
 
 Usage
 -----

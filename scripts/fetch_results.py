@@ -83,6 +83,42 @@ WANTED = {
         "Table XIII, per-user eps across five scenarios",
     "geometry_sweep/epsilon_across_geometries.json":
         "Table XIII, summary quantiles and Prop. 4 coverage",
+    # ---- second deployment, rebuilt end to end (Sec. VIII-F) ----
+    "geometry_sweep/Cell220H0_second_geometry_audit.json":
+        "Sec. VIII-F, audit of the archived second scenario",
+    "geometry_sweep/Cell220H0b_pooling_validity.json":
+        "Sec. VIII-F, duplicate-copy differences in ULP",
+    "geometry_sweep/Cell220H0c_pooling_decision_test.json":
+        "Sec. VIII-F, proof that the copy choice changes no decision",
+    "o1_60_clean_uid_v1/manifest/H1_split_manifest.json":
+        "Sec. VIII-F, the rebuilt leakage-free split and its audit",
+    "o1_60_clean_uid_v1/norm_stats.json":
+        "Sec. VIII-F, normalisation from the rebuilt train split only",
+    "o1_60_clean_uid_v1/labels/H2_label_manifest.json":
+        "Sec. VIII-F, regenerated expert labels",
+    "o1_60_clean_uid_v1/runs_long/H3b_diagnostics.json":
+        "Sec. VIII-F, the MLP collapse and CNN convergence diagnostics",
+    "o1_60_clean_uid_v1/results/H4_test_results.json":
+        "Table XIV, held-out test and paired statistics",
+    "o1_60_clean_uid_v1/results/H4_test_summary.csv":
+        "Table XIV, per-method summary",
+    # ---- review response ----
+    "review_response/R1_greedy_Fm_baseline.json":
+        "Sec. IV-E, greedy F_m at full scale on both deployments",
+    "review_response/R2_epsilon_distributions.json":
+        "Sec. VIII-G, full per-user epsilon distributions under power scaling",
+    "review_response/R3_exact_pf_update.json":
+        "Sec. V, exact positive-dJ association applied at evaluation time",
+    "review_response/R4_attention_probe.json":
+        "Sec. VII-C, co-selection lift and per-layer overlap interventions",
+    "review_response/R5_popularity_message_val.json":
+        "Sec. VIII-B, popularity-message variant, validation",
+    "review_response/R5_popularity_message_test.json":
+        "Sec. VIII-B, popularity-message variant, held-out test and paired stats",
+    "review_response/R6_set_transformer_val.json":
+        "Sec. VIII-E, set-invariant centralized baseline, validation",
+    "review_response/R6_set_transformer_test.json":
+        "Sec. VIII-E, set-invariant baseline, test and distinct-subset counts",
 }
 
 # never ship these: they came from the pre-fix split

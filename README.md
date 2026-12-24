@@ -2,9 +2,8 @@
 
 Companion code for:
 
-> M. S. U. Alam and P. K. Choudhury, "When Does Inter-Cell Coordination Pay in Limited-Beam
-> mmWave Selection? A Decoupling Theory and Leakage-Free Characterisation," submitted to
-> *IEEE Transactions on Vehicular Technology*.
+> M. S. U. Alam and P. K. Choudhury, "Conditional Separability and User-Order Symmetry in Learned Multi-Cell mmWave Beam Selection and Proportional-Fair User Association," 2026. Under review; venue to be
+> confirmed. This README is updated when it is.
 
 This repository releases contribution **C2** (the leakage-free evaluation protocol, as a reusable
 benchmark) and **C4** (the training, evaluation and statistics harness) of that paper.
@@ -14,7 +13,7 @@ benchmark) and **C4** (the training, evaluation and statistics harness) of that 
 ## Why this exists
 
 Beam-selection studies built on DeepMIMO conventionally form decision groups by sampling receivers at
-random and *then* splitting into train/test. In our own earlier work this let **45.30 % of unique test
+random and *then* splitting into train/test. In our own earlier work this let **45.41 % of unique test
 receivers appear in training**. Leakage of exactly this kind is a documented cause of over-optimistic
 results across machine-learning-based science (Kapoor & Narayanan, *Patterns* 2023); to our knowledge
 it had not previously been audited in this literature.
@@ -48,6 +47,34 @@ fraction of test receivers lie within a metre of a training receiver. Protocol B
 and the reason the paper reports both.
 
 ---
+
+---
+
+## Experiment cells
+
+`cells/` holds every Colab cell that produced a result artifact, one file per
+experiment, named for the artifact it writes. They are the link between a
+number in the paper and the code that computed it: `results/README.md` maps
+each artifact to the table or section it supports, and each cell writes the
+artifact of the same name.
+
+Several of them exist because an earlier version of a result did not survive
+its own control. Where that happened the cell records both the failure and the
+repair rather than only the final version --- `CELL_G3v2_submodularity_nested.py`
+(single-precision round-off reported as property violations),
+`CELL_G4b_latency_paired.py` (an ablation instantiated with every flag enabled,
+which timed the full model twice) and `CELL_H0c_pooling_decision_test.py` (a
+refuted hypothesis about duplicate stored channels, re-gated on decisions
+instead) are the clearest examples.
+
+## Paper and supplement
+
+The manuscript ships as two documents: the main paper and a supplement holding
+the proofs, baseline construction, measurement protocols and supporting
+tables. Numbers prefixed with `S` (Section S-I, Table S-II, Fig. S1) refer to
+the supplement; unprefixed numbers refer to the main paper. Every numerical
+claim is stated in the main paper; the supplement is never required to check
+one.
 
 ## Layout
 

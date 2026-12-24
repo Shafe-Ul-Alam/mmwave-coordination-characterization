@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this protocol, audit tool or harness, please cite the paper below."
-title: "Leakage-Free Beam Selection Benchmark and Coordination Characterisation"
+title: "Conditional Separability and User-Order Symmetry in Learned Multi-Cell mmWave Beam Selection and Proportional-Fair User Association"
 authors:
   - family-names: "Alam"
     given-names: "Md. Shafe Ul"
@@ -12,12 +12,11 @@ license: MIT
 repository-code: "https://github.com/Shafe-Ul-Alam/mmwave-coordination-characterization"
 preferred-citation:
   type: article
-  title: "When Does Inter-Cell Coordination Pay in Limited-Beam mmWave Selection? A Decoupling Theory and Leakage-Free Characterisation"
+  title: "Conditional Separability and User-Order Symmetry in Learned Multi-Cell mmWave Beam Selection and Proportional-Fair User Association"
   authors:
     - family-names: "Alam"
       given-names: "Md. Shafe Ul"
     - family-names: "Choudhury"
       given-names: "Pallab Kumar"
-  journal: "IEEE Transactions on Vehicular Technology"
   year: 2026
   notes: "Under review"
